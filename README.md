@@ -12,6 +12,10 @@ docker compose up --build
 
 Quando a aplicação iniciar, acesse <http://localhost:8080>. O PostgreSQL fica acessível apenas no próprio computador pela porta 5432. O Compose usa autenticação `trust` sem senha somente para facilitar testes locais; não use essa configuração em produção.
 
+## Documentação da API (OpenAPI)
+
+Com a aplicação em execução, acesse a interface interativa do Swagger UI em <http://localhost:8080/swagger-ui/index.html>. A especificação OpenAPI em JSON fica disponível em <http://localhost:8080/v3/api-docs>.
+
 Para parar os containers sem apagar os dados, execute `docker compose down`. O banco fica em um volume nomeado e continua disponível quando os containers forem iniciados novamente. Não use `docker compose down -v` se quiser preservar esse banco.
 
 ## Pré-requisitos
