@@ -31,4 +31,14 @@ class JmsApplicationTests {
 		Assertions.assertEquals(1, appliedMigrations);
 	}
 
+	@Test
+	void flywayAppliesInventoryModelMigration() {
+		Integer appliedMigrations = jdbcTemplate.queryForObject(
+				"SELECT COUNT(*) FROM \"flyway_schema_history\" WHERE \"version\" = '2' AND \"success\" = TRUE",
+				Integer.class);
+
+		Assertions.assertNotNull(appliedMigrations);
+		Assertions.assertEquals(1, appliedMigrations);
+	}
+
 }
