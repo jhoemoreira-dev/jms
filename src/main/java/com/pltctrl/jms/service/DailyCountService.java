@@ -1,13 +1,11 @@
 package com.pltctrl.jms.service;
+
 import com.pltctrl.jms.database.DailyCount;
 import com.pltctrl.jms.database.Login;
-import com.pltctrl.jms.database.PalletStock;
 import com.pltctrl.jms.dtos.DailyCountDto;
 import com.pltctrl.jms.dtos.responseDto.DailyCountResponseDto;
-import com.pltctrl.jms.dtos.responseDto.PalletStockResponseDto;
 import com.pltctrl.jms.dtos.responseDto.UserHistoryResponseDto;
 import com.pltctrl.jms.repository.DailyCountRepository;
-import com.pltctrl.jms.repository.PalletStockRepository;
 import com.pltctrl.jms.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -23,13 +21,11 @@ public class DailyCountService {
     private final UserRepository userRepository;
 
     public DailyCountResponseDto save(DailyCountDto dto) {
-
         Login usuario = userRepository
                 .findByUsername(dto.getUsername())
                 .orElseThrow(() -> new RuntimeException("Usuário não encontrado"));
 
         DailyCount dailyCount = new DailyCount();
-
         dailyCount.setUsuario(usuario);
         dailyCount.setDataHora(LocalDateTime.now());
 
@@ -38,35 +34,43 @@ public class DailyCountService {
         return new DailyCountResponseDto(
                 saved.getId(),
                 saved.getDataHora(),
-                saved.getUsuario().getId()
-        );
-
-
-
+                saved.getUsuario().getId());
     }
 
     public List<DailyCount> findByUserId(Long userId) {
-
         return dailyCountRepository.findByUserId(userId);
     }
 
     public UserHistoryResponseDto findUserHistory(Integer username) {
-
         Login user = userRepository
                 .findByUsername(username)
                 .orElseThrow(() -> new RuntimeException("Usuário não encontrado"));
 
-        List<DailyCount> count = dailyCountRepository.findByUserId(user.getId());
-        return new DailyCount();
+        List<DailyCountResponseDto> history = dailyCountRepository.findByUserId(user.getId())
+                .stream()
+                .map(dailyCount -> new DailyCountResponseDto(
+                        dailyCount.getId(),
+                        dailyCount.getDataHora(),
+                        dailyCount.getUsuario().getId()))
+                .toList();
 
-
-
-
-
+        return new UserHistoryResponseDto(user.getId(), user.getUsername(), history);
     }
+}
 
 
-    }
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
