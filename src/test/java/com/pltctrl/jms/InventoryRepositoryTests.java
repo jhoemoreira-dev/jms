@@ -31,7 +31,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
         "spring.datasource.url=jdbc:h2:mem:jms_repository_tests;MODE=PostgreSQL;DB_CLOSE_DELAY=-1",
         "spring.datasource.username=sa",
         "spring.datasource.password=",
-        "spring.datasource.driver-class-name=org.h2.Driver"
+        "spring.datasource.driver-class-name=org.h2.Driver",
+        "jms.admin.matricula=000001",
+        "jms.admin.password=123456"
 })
 @Transactional
 class InventoryRepositoryTests {
@@ -51,14 +53,14 @@ class InventoryRepositoryTests {
     @Test
     void usuarioRepositoryFindsUserByMatricula() {
         Usuario usuario = new Usuario();
-        usuario.setMatricula(12345);
+        usuario.setMatricula("12345");
         usuario.setSenhaHash("hash-de-teste");
         usuario.setPerfil(Perfil.COLABORADOR);
 
         Usuario salvo = usuarioRepository.saveAndFlush(usuario);
 
-        assertTrue(usuarioRepository.findByMatricula(12345).isPresent());
-        assertEquals(salvo.getId(), usuarioRepository.findByMatricula(12345).orElseThrow().getId());
+        assertTrue(usuarioRepository.findByMatricula("12345").isPresent());
+        assertEquals(salvo.getId(), usuarioRepository.findByMatricula("12345").orElseThrow().getId());
     }
 
     @Test
@@ -90,9 +92,9 @@ class InventoryRepositoryTests {
     @Test
     void movimentacaoRepositoryFindsUserHistory() {
         Usuario usuario = new Usuario();
-        usuario.setMatricula(54321);
+        usuario.setMatricula("54321");
         usuario.setSenhaHash("hash-de-teste");
-        usuario.setPerfil(Perfil.ADMINISTRADOR);
+        usuario.setPerfil(Perfil.ADM);
         usuario = usuarioRepository.saveAndFlush(usuario);
         Local destino = localRepository.saveAndFlush(novoLocal(Area.RECEBIMENTO, "D-01"));
 

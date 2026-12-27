@@ -7,5 +7,5 @@ import java.util.Optional;
 
 public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
 
-    Optional<Usuario> findByMatricula(Integer matricula);
+    Optional<Usuario> findByMatricula(String matricula);
 }

@@ -1,6 +1,6 @@
 package com.pltctrl.jms.Enums;
 
 public enum Perfil {
-    ADMINISTRADOR,
+    ADM,
     COLABORADOR
 }

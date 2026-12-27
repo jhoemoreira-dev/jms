@@ -13,6 +13,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.time.LocalDateTime;
+
 @Entity
 @Table(name = "usuario")
 @Getter
@@ -24,8 +26,8 @@ public class Usuario {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "matricula", nullable = false, unique = true)
-    private Integer matricula;
+    @Column(name = "matricula", nullable = false, unique = true, length = 20)
+    private String matricula;
 
     @Column(name = "senha_hash", nullable = false, length = 100)
     private String senhaHash;
@@ -36,4 +38,10 @@ public class Usuario {
 
     @Column(name = "ativo", nullable = false)
     private boolean ativo = true;
+
+    @Column(name = "tentativas_falhas", nullable = false)
+    private int tentativasFalhas;
+
+    @Column(name = "bloqueado_ate")
+    private LocalDateTime bloqueadoAte;
 }
